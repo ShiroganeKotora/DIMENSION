@@ -28,6 +28,15 @@ OpenAI が 2026 年に公開した手稿（*Euclidean geometry in the asymptotic
 | `SharedCuts.lean` | 切断とその重ね合わせ、星型の木 |
 | `OmegaBook.lean`, `BookShared.lean`, `BookFive.lean` | 「本」（足 3 本の星 × 直線）の上の δ と、そこから出る 3/√2 ≤ ω |
 
+### 曲率の定理
+
+`SpectralCurvature.lean` にあります。このファイルは上の内容も含めて 1 本にまとめたものです。
+
+- どの spectral point についても、者を距離 d のまま等長に含む完備な距離空間 `M` で、中点不等式を満たすものがある（`spectral_curvature`）
+- その帰結として、者 m が x と y の中点なら、どの者 z についても 2·d(z,m)² + d(x,y)²/2 ≤ d(z,x)² + d(z,y)²（`spectral_midpoint_sq`）
+
+これで、下の距離空間の結果が spectral point の距離にも当てはまります。
+
 ### 距離空間
 
 中点不等式（どの 2 点にも CAT(0) 型の中点がある、という条件。`HasMid`）だけを仮定して、立方格子や立方体 1 個の距離がどこまで決まるかを調べています。
@@ -45,7 +54,7 @@ OpenAI が 2026 年に公開した手稿（*Euclidean geometry in the asymptotic
 
 - 格子の剛性、対角線の上下界、等周不等式は、古典的な定理（Bridson–Haefliger の平らな帯の定理、Berg–Nikolaev の四点不等式、Bollobás–Leader）から出る内容です。新しい結果ではなく、その形式化です。
 - 「本」の距離を実現する spectral point があるかどうかは分かっていません。3/√2 ≤ ω は、それがある場合の話です。
-- 「spectral point の距離が中点不等式を満たす」という手稿の定理は、まだ形式化していません。上の二つの部分はこの定理でつながるので、今のところ別々の結果です。
+- 曲率の定理の `M` は、もとの者に加えて、2 者の間に足した者とその極限を点として含みます。体と者の型は `Type` に固定しています。
 - Lean で実例として持っている spectral point は切断ランクの点だけです。
 
 ## 使い方
